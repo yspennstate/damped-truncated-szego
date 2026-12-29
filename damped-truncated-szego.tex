@@ -1,0 +1,532 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.15in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,longtable,array}
+\usepackage{hyperref}
+\hypersetup{colorlinks=false,pdfborder={0 0 0},pdfauthor={Yitzchak Shmalo},
+  pdftitle={Growth of Sobolev norms for the damped truncated Szeg\H{o} equation in finite rank}}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\numberwithin{equation}{section}
+\allowdisplaybreaks
+
+\newcommand{\T}{\mathbb{T}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\cZ}{\mathcal{Z}}
+\newcommand{\cV}{\mathcal{V}}
+\newcommand{\cS}{\mathcal{S}}
+\newcommand{\cT}{\mathcal{T}}
+\newcommand{\ip}[2]{(#1\,|\,#2)}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Real}{\operatorname{Re}}
+\newcommand{\Imag}{\operatorname{Im}}
+
+\title{Growth of Sobolev norms for the damped truncated\\ Szeg\H{o} equation in finite rank}
+\author{Yitzchak Shmalo\thanks{Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer Science and Engineering, The Hebrew University of Jerusalem, Jerusalem, Israel. Work done while in research partnership with Axia (BRAG Research Partnership).}}
+\date{December 2026}
+\setlength{\emergencystretch}{1.5em}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+G\'erard, Grellier and He asked whether the damped truncated Szeg\H{o} equation has a nonempty open set of initial data with unbounded high Sobolev norms. We study solutions for which the shifted Hankel operator has finite rank $N$. In rank two, and in every rank when the singular values are distinct with largest ratio below the golden ratio, each solution is either bounded in every $H^s$ or its $L^2$ norm tends to zero, and then every $H^s$ norm with $s>\frac12$ tends to infinity. For distinct singular values the data of the second kind form a nonempty set of codimension $N-1$, and we find their polynomial growth rates when certain limiting phases are distinct. Consequently, for every $N\ge2$, almost every datum of rank $N$ keeps a positive $L^2$ norm, and data whose $L^2$ norm tends to zero fill no open subset of $H^s$.
+\end{abstract}
+
+\section{Introduction}\label{sec:intro}
+
+Let $\Pi$ be the Szeg\H{o} projector of $L^2(\T)$ onto the Hardy space $L^2_+$, let $\ip{u}{v}=\int_\T u\bar v\,\frac{d\theta}{2\pi}$, let $Sh=zh$ be the shift on $L^2_+$ and $S^*$ its adjoint. We study the equation
+\begin{equation}\label{eq:main}
+i\partial_t u+i\nu\ip{u}{1}=\Pi(|u|^2u)+\alpha\ip{u}{1}-S\Pi\big(|S^*u|^2S^*u\big),
+\end{equation}
+\leavevmode\phantomsection\label{n:nu}with $\nu>0$ and $\alpha\in\R$. It is the case $\beta=1$ of the damped $(\alpha,\beta)$-Szeg\H{o} equations of G\'erard, Grellier and He~\cite{GGH}. The truncated Szeg\H{o} equation was introduced by Biasi and Evnin~\cite{BE}, who showed that it keeps a Lax pair and finite-dimensional invariant manifolds, and constructed explicit solutions with exponentially growing Sobolev norms. For the cubic Szeg\H{o} equation perturbed by the term $\alpha\ip{u}{1}$, Xu~\cite{Xu} proved that for $\alpha>0$ some trajectories have exponentially growing high Sobolev norms. Equation~\eqref{eq:main} is globally well posed in $H^s_+=H^s\cap L^2_+$ for $s\ge\frac12$, the momentum $\sum_{k\ge1}k|\hat u(k)|^2$ is conserved, and the $L^2$ norm decreases,
+\begin{equation}\label{eq:lyap}
+\frac{d}{dt}\|u\|_{L^2}^2+2\nu|\ip{u}{1}|^2=0.
+\end{equation}
+For $\beta\ne1$ there is a nonempty open set of initial data whose $H^s$ norms, $s>\frac12$, tend to infinity \cite[Theorem~1.1]{GGH}. About $\beta=1$ the authors of \cite{GGH} say that the case appears to be more degenerate and that they do not know whether such an open set exists.
+
+The quantity that organises the problem is the rank of the shifted Hankel operator $K_uh=\Pi\big((S^*u)\bar h\big)$. It is finite exactly when $u$ is rational, and the singular values of $K_u$ are conserved \cite{GGH,GGbook}. In rank one the picture is complete \cite[Theorem~1.2]{GGH}: outside a three-dimensional invariant submanifold and a circle of periodic orbits, $\|u(t)\|_{H^s}$ grows like $t^{s-1/2}$. We study every finite rank $N$. Write
+\[
+0<\lambda_1\le\dots\le\lambda_N
+\]
+\leavevmode\phantomsection\label{n:lambda}for the singular values of $K_{u_0}$, and $\gamma=(1+\sqrt5)/2$.
+
+\begin{theorem}\label{thm:dich}
+Let $u$ solve \eqref{eq:main} with $u(0)=u_0$ of finite rank $N\ge1$. Assume that $N\le2$, or that the $\lambda_j$ are distinct and $\lambda_N/\lambda_1<\gamma$, or that the $\lambda_j$ are all equal. Then one of the following holds.
+\begin{enumerate}
+\item[(i)] $\sup_{t\ge0}\|u(t)\|_{H^s}<\infty$ for every $s\ge0$.
+\item[(ii)] $\|u(t)\|_{L^2}\to0$, and $\|u(t)\|_{H^s}\to\infty$ for every $s>\frac12$.
+\end{enumerate}
+\end{theorem}
+\leavevmode\phantomsection\label{n:gamma}
+
+For distinct singular values, the data of rank $N$ with these singular values form a smooth manifold of real dimension $3N+2$ (Section~\ref{sec:rank}).
+
+\begin{theorem}\label{thm:set}
+Let $N\ge2$ and let the $\lambda_j$ be distinct. In the manifold of data of rank $N$ with singular values $\lambda_j$, the set of $u_0$ with $\|u(t)\|_{L^2}\to0$ is nonempty, is contained in a countable union of $C^1$ submanifolds of codimension $N-1$, and contains a $C^1$ submanifold of codimension $N-1$.
+\end{theorem}
+
+The growth in case~(ii) is polynomial. Put
+\begin{equation}\label{eq:pj}
+p_j=\Big(\big(1+\tfrac{\alpha^2}{\nu^2}\big)\frac{\lambda_j^2}{\lambda_1^2}-\frac{\alpha^2}{\nu^2}\Big)^{1/2},
+\end{equation}
+\leavevmode\phantomsection\label{n:p}so that $1=p_1<p_2<\dots<p_N$. Section~\ref{sec:loss} attaches to a solution in case~(ii) with distinct singular values a limiting phase $e^{i\vartheta_j}$ for each $j$.
+
+\begin{theorem}\label{thm:rate}
+Let the $\lambda_j$ be distinct and let $u$ satisfy $\|u(t)\|_{L^2}\to0$. If the limiting phases are pairwise distinct, then for every $s>\frac12$,
+\[
+\lim_{t\to\infty}\frac{\log\|u(t)\|_{H^s}}{\log t}=\Big(s-\frac12\Big)p_N .
+\]
+Such solutions exist for every choice of distinct singular values.
+\end{theorem}
+
+For example, if $\ip{u_0}{1}=0$ and $\int_\T|u_0|^2u_0\,\frac{d\theta}{2\pi}=0$, then $u_0$ is a stationary solution of \eqref{eq:main}, because the two cubic terms cancel. The datum $u_0=z^N$ is of this kind: it has rank $N$, and all its singular values equal $1$. A stationary solution keeps its $L^2$ norm. A solution of the second kind in Theorem~\ref{thm:dich} loses all of it while the momentum is unchanged, so its Fourier coefficients have to move to higher and higher frequencies, and this is why the norms with $s>\frac12$ grow.
+
+Since $p_N$ is large when $\lambda_1/\lambda_N$ is small, at a fixed value of the momentum the exponent can be arbitrarily large.
+
+\begin{corollary}\label{cor:gen}
+\begin{enumerate}
+\item[(a)] For every $N\ge2$, Lebesgue almost every datum of rank $N$ satisfies $\lim_{t\to\infty}\|u(t)\|_{L^2}>0$.
+\item[(b)] Almost every datum of rank two gives a solution bounded in every $H^s$.
+\item[(c)] For every $s>\frac12$ the set of $u_0\in H^s_+$ with $\|u(t)\|_{L^2}\to0$ has empty interior in $H^s_+$.
+\end{enumerate}
+\end{corollary}
+
+Part (b) shows how far the case $\beta=1$ is from the others. For $\beta\ne1$, \cite[Theorem~3.1]{GGH} gives $\|u(t)\|_{H^s}\to\infty$ whenever $\|u_0\|_{L^2}^2$ is smaller than the alternating sum of the distinct eigenvalues of $K_{u_0}^2$, which in rank two is $\lambda_2^2-\lambda_1^2$. For $\beta=1$ almost every such datum of rank two gives a bounded solution. The question of an open set of data with unbounded norms in $H^s_+$ remains open (Section~\ref{sec:open}).
+
+The argument runs as follows. In a basis attached to the Hankel operator the equation becomes a finite system of ordinary differential equations for the mean $b=\ip{u}{1}$, the coordinates $f$ of $S^*u$ and the matrix $D$ of the next shifted Hankel operator (Sections~\ref{sec:rank} and~\ref{sec:motion}). A solution can leave every bounded set of $H^s$ only if $(f,D)$ approaches a set where one of the poles reaches the unit circle. The quantities $Q=\|u-b\|_{L^2}^2$ and $J=\int|u-b|^2(u-b)\,\frac{d\theta}{2\pi}$ satisfy a closed pair of identities with $b$, which forces $b$ to be integrable in time except in one degenerate situation (Section~\ref{sec:dich}). When the $L^2$ norm tends to zero, a slow flow on a sphere selects the smallest singular value (Section~\ref{sec:loss}), and such data are described by the stable manifold of a torus, obtained from invariant manifold theory \cite{F71,F79,HPS} (Section~\ref{sec:set}). The growth rates are computed in Section~\ref{sec:rate}, and Section~\ref{sec:open} lists open problems. The case $\beta=0$ is the damped Szeg\H{o} equation, for which see \cite{GGdamped}; for the cubic Szeg\H{o} equation see \cite{GG10,GGbook}.
+
+\section{Data of finite rank}\label{sec:rank}
+
+For $g$ smooth in $L^2_+$ let \phantomsection\label{n:H}$H_g$ be the operator $h\mapsto\Pi(g\bar h)$ on $L^2_+$. It is antilinear, satisfies $\ip{H_gh}{y}=\ip{H_gy}{h}$, and $S^*H_g=H_gS=H_{S^*g}$. Given $u$, write
+\[
+b=\ip{u}{1},\qquad v=u-b,\qquad g=S^*u,\qquad K=H_g,
+\]
+\leavevmode\phantomsection\label{n:bvg}so that $v=zg$ and $K=K_u$. The rank of $u$ is the rank $N$ of $K$; we assume it is finite, so that $u$ is rational \cite{GGbook}. There is an orthonormal basis $(e_j)$ of the range of $K$ with $Ke_j=\lambda_je_j$, unique up to signs when the $\lambda_j$ are distinct. We have $g=K1$ in the range of $K$, and
+\begin{equation}\label{eq:momentum}
+M:=\sum_{k\ge1}k|\hat u(k)|^2=\tr K^2=\sum_{j=1}^N\lambda_j^2 .
+\end{equation}
+\leavevmode\phantomsection\label{n:M}Set
+\[
+f_j=\ip{g}{e_j},\qquad D_{ij}=\ip{S^*Ke_j}{e_i},\qquad\Lambda=\diag(\lambda_1,\dots,\lambda_N).
+\]
+\leavevmode\phantomsection\label{n:fD}Because $S^*K=H_{S^*g}$, the matrix $D$ is symmetric.
+
+\begin{lemma}\label{lem:real}
+\begin{enumerate}
+\item[(a)] $DD^*+ff^*=\Lambda^2$.
+\item[(b)] Let \phantomsection\label{n:A}$A=D\Lambda^{-1}$ and $e=\Lambda^{-1}\bar f$. Then $A^*A=I-ee^*$, the spectral radius $\rho(A)$ is less than $1$, and $\hat g(n)=e^*A^nf$ for $n\ge0$.
+\item[(c)] Conversely, let $\Lambda$ be a positive diagonal matrix and let $D=D^{T}$ and $f$ satisfy {\rm(a)} and $\rho(D\Lambda^{-1})<1$. Then $g(z)=\sum_{n\ge0}(e^*A^nf)z^n$ is rational, $H_g$ has singular values $\lambda_j$, and there is a basis $(e_j)$ as above for which $f_j=\ip{g}{e_j}$ and $D_{ij}=\ip{S^*H_ge_j}{e_i}$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) Since $SS^*h=h-\ip{h}{1}$ and $S^*K=KS$, we have $(S^*K)^2h=KSS^*Kh=K^2h-K\big(\ip{Kh}{1}1\big)=K^2h-\ip{h}{g}g$, using $\ip{Kh}{1}=\ip{K1}{h}=\ip{g}{h}$. In the basis $(e_j)$ the left side has matrix $D\bar D=DD^*$ and the right side $\Lambda^2-ff^*$.
+
+(b) As $S^*e_j=\lambda_j^{-1}S^*Ke_j$, the range of $K$ is invariant under $S^*$, with matrix $A$ there. Since $S^{*n}\to0$ strongly, $\rho(A)<1$. Next, $\lambda_i\ip{e_i}{1}=\ip{Ke_i}{1}=\ip{K1}{e_i}=f_i$, so $\hat g(n)=\ip{S^{*n}g}{1}=\sum_i(A^nf)_if_i/\lambda_i=e^*A^nf$. Finally $D^*D=\overline{DD^*}=\Lambda^2-\bar ff^T$ by (a) and the symmetry of $D$, and therefore $A^*A=\Lambda^{-1}D^*D\Lambda^{-1}=I-ee^*$.
+
+(c) \phantomsection\label{n:O}Define $O:\C^N\to\ell^2$ by $Ox=(e^*A^nx)_{n\ge0}$. From $A^*A=I-ee^*$, which follows from (a) as above, $\sum_{n<m}|e^*A^nx|^2=\|x\|^2-\|A^mx\|^2$, so $O$ is an isometry, and $g=Of$ in coefficients. For $x\in\C^N$ one has $\widehat{H_gOx}(n)=\sum_m\hat g(n+m)\,\overline{(Ox)_m}=e^*A^n\sum_m A^m(fe^T)\bar A^m\bar x$. Now $fe^T=ff^*\Lambda^{-1}=\Lambda-DD^*\Lambda^{-1}$ by (a), and $A\Lambda\bar A=D\bar D\Lambda^{-1}=DD^*\Lambda^{-1}$. Hence $fe^T=\Lambda-A\Lambda\bar A$, the sum telescopes to $\Lambda$, and $H_gOx=O(\Lambda\bar x)$. The range of $H_g$ lies in the range of $O$, so by the symmetry of $H_g$ it vanishes on the orthogonal complement of that range. Thus $e_j=O\delta_j$, with $\delta_j$ the standard basis of $\C^N$, satisfies $H_ge_j=\lambda_je_j$ and $\ip{g}{e_j}=f_j$. Lastly $S^*H_gOx=S^*O(\Lambda\bar x)=O(A\Lambda\bar x)=O(D\bar x)$.
+\end{proof}
+
+For a given $\Lambda$ let
+\[
+\cZ_\Lambda=\big\{(b,f,D)\in\C\times\C^N\times\mathrm{Sym}_N:\ DD^*+ff^*=\Lambda^2,\ \rho(D\Lambda^{-1})<1\big\}.
+\]
+\leavevmode\phantomsection\label{n:Z}By Lemma~\ref{lem:real}, $(b,f,D)\mapsto u=b+zg$ maps $\cZ_\Lambda$ onto the set of $u$ of rank $N$ with singular values $\lambda_j$. When the $\lambda_j$ are distinct, two points have the same image exactly when they differ by signs, $f_j\mapsto\varepsilon_jf_j$ and $D_{ij}\mapsto\varepsilon_i\varepsilon_jD_{ij}$.
+
+\begin{lemma}\label{lem:bdry}
+Let the $\lambda_j$ be distinct and $DD^*+ff^*=\Lambda^2$. Then $\rho(A)\le1$, and $\rho(A)=1$ if and only if for some $j$ one has $f_j=0$ and $D_{jl}=0$ for all $l\ne j$.
+\end{lemma}
+
+\begin{proof}
+$A^*A=I-ee^*$ gives $\|A\|\le1$. Let $Ax=\mu x$ with $|\mu|=1$ and $x\ne0$. Then $\|Ax\|=\|x\|$, so $e^*x=0$, $A^*Ax=x$ and $A^*x=\bar\mu x$. Put \phantomsection\label{n:vec}$y=\Lambda\bar x$. Since $A\Lambda=D=\Lambda A^T$, we get $Ay=\Lambda A^T\bar x=\Lambda\,\overline{A^*x}=\mu y$. So the eigenspace of $\mu$ is invariant under $x\mapsto\Lambda\bar x$, hence under $\Lambda^2$, and is therefore spanned by standard basis vectors. If $\delta_j$ is one of them, then $e^*\delta_j=0$ and $A\delta_j=\mu\delta_j$, that is $f_j=0$ and $D_{lj}=0$ for $l\ne j$. Conversely, under these conditions (a) gives $|D_{jj}|=\lambda_j$, so $\delta_j$ is an eigenvector of $A$ with eigenvalue of modulus one.
+\end{proof}
+
+\begin{lemma}\label{lem:smooth}
+Let the $\lambda_j$ be distinct. The map $(f,D)\mapsto DD^*+ff^*$ from $\C^N\times\mathrm{Sym}_N$ to the Hermitian matrices is a submersion at every point where its value is $\Lambda^2$. Consequently $\cZ_\Lambda$ is a smooth manifold of real dimension $3N+2$.
+\end{lemma}
+
+\begin{proof}
+Let a Hermitian matrix $X$ satisfy $\tr(X\,dF)=0$ for every variation $dF$ of the map. Variations of $f$ give $Xf=0$. Variations of $D$ give $\Real\tr(dD\,\bar DX)=0$ for all symmetric $dD$, so $\bar DX+\bar X\bar D=0$, that is $D\bar X=-XD$. Then $\Lambda^2X=(D\bar D+ff^*)X=-D\bar X\bar D+f(Xf)^*=XD\bar D=X(\Lambda^2-ff^*)=X\Lambda^2$. Hence $X$ commutes with $\Lambda^2$, so it is diagonal, $X=\diag(x_1,\dots,x_N)$ with $x_j$ real, and $D_{jl}(x_j+x_l)=0$. Suppose $X\ne0$, let $c=x_j$ be an entry of largest modulus, $I_+=\{l:x_l=c\}$ and $I_-=\{l:x_l=-c\}$. Here $f_l=0$ for $l\in I_+\cup I_-$, and the rows of $D$ indexed by $I_+$ are supported on $I_-$ and conversely. By $DD^*+ff^*=\Lambda^2$ the block $Z=D_{I_+I_-}$ satisfies $ZZ^*=\Lambda_{I_+}^2$ and, by symmetry of $D$, $\overline{Z^*Z}=\Lambda_{I_-}^2$. Since all $\lambda_l$ are positive, $Z$ is square and invertible and $\{\lambda_l:l\in I_+\}=\{\lambda_l:l\in I_-\}$, which contradicts distinctness.
+\end{proof}
+
+Let $\cV_N$ be the set of all $u$ of rank $N$. These are the functions $u=b+zP/R_0$ with $\deg P\le N-1$, $\deg R_0\le N$, $R_0(0)=1$, $R_0$ without zeros in the closed disc, $P$ and $R_0$ coprime and $\max(\deg R_0,\deg P+1)=N$. So $\cV_N$ is a connected open subset of $\C^{2N+1}$.
+\leavevmode\phantomsection\label{n:V}
+
+\begin{lemma}\label{lem:full}
+Almost every $u\in\cV_N$ has distinct singular values.
+\end{lemma}
+
+\begin{proof}
+The discriminant of the characteristic polynomial of $K^2$ on its range is a real analytic function on $\cV_N$. It does not vanish identically: for $g=z^{N-1}+\delta z^{N-2}$ (read $g=1$ when $N=1$) the matrix of $H_gH_g^*$ is $I$ plus $\delta$ times the adjacency matrix of a path with $N$ vertices plus $O(\delta^2)$, and the eigenvalues of a path are distinct. The zero set of a nonzero real analytic function on a connected manifold has measure zero \cite{Mit}.
+\end{proof}
+
+\section{The equations of motion}\label{sec:motion}
+
+Let $B=|b|^2$, $Q=\|v\|_{L^2}^2$, $J=\int_\T|v|^2v\,\frac{d\theta}{2\pi}$ and $P_v=\Pi|v|^2-Q$, the part of $|v|^2$ with positive frequencies.
+\leavevmode\phantomsection\label{n:BQJ}Expanding $|b+v|^2(b+v)$ and using $v(0)=0$,
+\[
+\Pi(|u|^2u)=Bb+2Bv+\bar bv^2+2bQ+2bP_v+\Pi(|v|^2v),
+\]
+while $S\Pi(|S^*u|^2S^*u)=\Pi(|v|^2v)-J$. Separating the mean from the rest, \eqref{eq:main} is the pair
+\begin{equation}\label{eq:bv}
+ib'=(\alpha+B+2Q-i\nu)b+J,\qquad iv'=2Bv+\bar bv^2+2bP_v .
+\end{equation}
+In particular $ig'=2Bg+\bar bzg^2+2b\bar zP_v$, where $P_v$ is also the positive part of $|g|^2$.
+
+\phantomsection\label{n:Ta}Let $T_a$ be the operator $h\mapsto\Pi(ah)$, and let $L=B+\bar bT_v+bT_{\bar v}$, a self-adjoint operator on $L^2_+$.
+\leavevmode\phantomsection\label{n:L}
+
+\begin{lemma}\label{lem:lax}
+$iK'=LK+KL$ and $ig'=Lg+Bg+b\,(S^*K)g$.
+\end{lemma}
+
+\begin{proof}
+For $h\in L^2_+$ we have $iK'h=\Pi((ig')\bar h)$, and
+\[
+(LK+KL)h=2BKh+\bar b\big(v\,\Pi(g\bar h)+\Pi(g\,\overline{\Pi(\bar vh)})\big)+b\big(\Pi(\bar v\,\Pi(g\bar h))+\Pi(g\bar v\bar h)\big).
+\]
+Since $v=zg$, the function $\overline{\Pi(\bar vh)}$ equals $z(1-\Pi)(g\bar h)$, so the coefficient of $\bar b$ is $\Pi(zg^2\bar h)$. In the coefficient of $b$, the function $\bar v(1-\Pi)(g\bar h)$ has only negative frequencies, so $\Pi(\bar v\,\Pi(g\bar h))=\Pi(\bar z|g|^2\bar h)$, and the coefficient is $2\Pi(\bar z|g|^2\bar h)=2\Pi(\bar zP_v\bar h)$. This gives the first identity. For the second, $T_vg=zg^2$, $T_{\bar v}g=\bar zP_v$ and $(S^*K)g=\Pi(\bar z|g|^2)=\bar zP_v$.
+\end{proof}
+
+Solving $ie_j'=Le_j$ from a basis as in Section~\ref{sec:rank} keeps the $e_j$ orthonormal, and by Lemma~\ref{lem:lax} the vector $Ke_j-\lambda_je_j$ satisfies the same linear equation with zero initial value. So the $\lambda_j$ are conserved and $f$, $D$ can be computed in the moving basis. In the coordinates $(f,D)$ one has $Q=\|f\|^2$ and $J=f^T\bar Df$.
+
+\begin{proposition}\label{prop:ode}
+Along a solution of \eqref{eq:main},
+\begin{equation}\label{eq:ode}
+ib'=(\alpha+B+2Q-i\nu)b+J,\qquad if'=Bf+bD\bar f,\qquad iD'=\bar b\,ff^T .
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+The first equation is \eqref{eq:bv}. From $ie_j'=Le_j$ we get $if_j'=\ip{ig'-Lg}{e_j}=Bf_j+b\ip{S^*Kg}{e_j}$, and $S^*Kg=\sum_i\bar f_iS^*Ke_i$ gives $\ip{S^*Kg}{e_j}=(D\bar f)_j$. Let \phantomsection\label{n:G}$G=S^*K$. The commutator $[S^*,T_v]h$ equals $g\,h(0)$ and $[S^*,T_{\bar v}]=0$, so $S^*L=LS^*+\bar bg\ip{\cdot}{1}$ and therefore $iG'h=LGh+GLh+\bar b\ip{Kh}{1}g$. Differentiating $D_{ij}=\ip{Ge_j}{e_i}$, the terms with $L$ cancel and $iD_{ij}'=\bar b\ip{Ke_j}{1}\ip{g}{e_i}=\bar b\lambda_j\ip{e_j}{1}f_i=\bar bf_jf_i$.
+\end{proof}
+
+Let $E=B+Q=\|u\|_{L^2}^2$, $R=f^*\Lambda^2f$ and $C=2R-3Q^2$.
+\leavevmode\phantomsection\label{n:ERC}
+
+\begin{lemma}\label{lem:ids}
+Along a solution,
+\begin{gather*}
+E'=-2\nu B,\qquad Q'=2\Imag(b\bar J),\qquad iJ'=2BJ+Cb,\qquad (|J|^2)'=CQ',\\
+R'=2\Imag\big(b\,f^*\Lambda^2D\bar f\big),
+\end{gather*}
+and at every point of the constraint set $|J|^2\le Q(R-Q^2)$.
+\end{lemma}
+
+\begin{proof}
+The first identity is \eqref{eq:lyap}. Since $f^*D\bar f=\bar J$, the second and last differential identities follow from $if'=Bf+bD\bar f$. Since $D$ is symmetric, $iJ'=2(if')^T\bar Df+f^T(i\bar D')f$. By \eqref{eq:ode} the first term is $2BJ+2bf^*DD^*f=2BJ+2b(R-Q^2)$ and the second is $-bQ^2$. Then $(|J|^2)'=2\Real(\bar JJ')=2C\Imag(b\bar J)=CQ'$. Finally $|J|=|f^*D\bar f|\le\|f\|\,\|D\bar f\|$ and $\|D\bar f\|^2=f^*DD^*f=R-Q^2$.
+\end{proof}
+
+\begin{lemma}\label{lem:persist}
+Put \phantomsection\label{n:nj}$n_j=\big(|f_j|^2+\sum_{l\ne j}|D_{jl}|^2\big)^{1/2}$. There is $c$ depending only on $\Lambda$ with $|n_j'|\le c\,(B+|b|)\,n_j$ almost everywhere.
+\end{lemma}
+
+\begin{proof}
+By \eqref{eq:ode}, $f_j'=-i\big(Bf_j+bD_{jj}\bar f_j+b\sum_{l\ne j}D_{jl}\bar f_l\big)$ and $D_{jl}'=-i\bar bf_jf_l$, and all entries of $f$ and $D$ are bounded in terms of $\Lambda$.
+\end{proof}
+
+\section{The dichotomy}\label{sec:dich}
+
+By \eqref{eq:lyap}, $E(t)$ decreases to a limit $q\ge0$ and $\int_0^\infty B\,dt<\infty$.
+\leavevmode\phantomsection\label{n:q}All quantities in \eqref{eq:ode} are bounded, so $b'$ is bounded and $b\to0$; hence $Q\to q$. Also $J\to0$: if $J(t_n)\to J_\infty$, then on $[t_n,t_n+1]$ one has $J=J_\infty+o(1)$ by Lemma~\ref{lem:ids} and $b(t_n+1)-b(t_n)=-iJ_\infty+o(1)$, so $J_\infty=0$.
+
+If $q=0$ we are in case (ii) of Theorem~\ref{thm:dich}: by H\"older's inequality and \eqref{eq:momentum}, for $s>\frac12$,
+\begin{equation}\label{eq:holder}
+\sum_{k\ge1}k^{2s}|\hat u(k)|^2\ge\frac{M^{2s}}{E^{2s-1}},
+\end{equation}
+and $M>0$. It remains to show that $u$ is bounded in every $H^s$ when $q>0$.
+
+\begin{lemma}\label{lem:hyp}
+Let $q>0$, and suppose that along some $t_n\to\infty$ the quantity $C(t_n)$ converges to $C_\infty\ne0$. Then $\int_0^\infty|b|\,dt<\infty$.
+\end{lemma}
+
+\begin{proof}
+By \eqref{eq:ode} and Lemma~\ref{lem:ids} the pair $\mathbf z=(b,J)$ solves the linear system $\mathbf z'=\mathbf A(t)\mathbf z$ with
+\[
+\mathbf A=\begin{pmatrix}-\nu-i(\alpha+B+2Q)&-i\\-iC&-2iB\end{pmatrix},\qquad
+\mathbf A_\infty=\begin{pmatrix}-\nu-i(\alpha+2q)&-i\\-iC_\infty&0\end{pmatrix}.
+\]
+The characteristic polynomial of $\mathbf A_\infty$ is $\mu^2+(\nu+i(\alpha+2q))\mu+C_\infty$, \leavevmode\phantomsection\label{n:hyp}and it has no root on the imaginary axis because $C_\infty$ is real and nonzero. Choose linear coordinates $\mathbf z=(\mathbf z_s,\mathbf z_u)$, one of which may be empty, and $\kappa>0$ with $\Real\ip{\mathbf A_sx}{x}\le-2\kappa|x|^2$ and $\Real\ip{\mathbf A_ux}{x}\ge2\kappa|x|^2$ for the blocks of $\mathbf A_\infty$, and set $|\mathbf z|=|\mathbf z_s|+|\mathbf z_u|$. While $\|\mathbf A(t)-\mathbf A_\infty\|\le\kappa/2$, the right derivatives satisfy $|\mathbf z_s|'\le-2\kappa|\mathbf z_s|+\frac\kappa2|\mathbf z|$ and $|\mathbf z_u|'\ge2\kappa|\mathbf z_u|-\frac\kappa2|\mathbf z|$, and integration over $[t_1,t_2]$ gives
+\begin{equation}\label{eq:int}
+\kappa\int_{t_1}^{t_2}|\mathbf z|\,dt\le|\mathbf z_s(t_1)|+|\mathbf z_u(t_2)|.
+\end{equation}
+There are $\delta>0$ and $T$ such that $\|\mathbf A(t)-\mathbf A_\infty\|\le\kappa/2$ whenever $t\ge T$ and $|C(t)-C_\infty|\le\delta$. Take $t_1=t_n\ge T$ with $|C(t_1)-C_\infty|\le\delta/2$ and let $[t_1,t_2)$ be the longest interval on which $|C-C_\infty|\le\delta$. By Lemma~\ref{lem:ids}, $C'=2R'-6QQ'=O(|b|)$. As $\mathbf z\to0$, \eqref{eq:int} shows that $|C(t)-C(t_1)|\le c\int_{t_1}^t|b|$ is less than $\delta/2$ for large $n$. Hence $t_2=\infty$, and \eqref{eq:int} bounds $\int_{t_1}^\infty|b|$.
+\end{proof}
+
+\begin{lemma}\label{lem:bounded}
+Let the $\lambda_j$ be distinct and $\int_0^\infty|b|\,dt<\infty$. Then $(f,D)$ converges to a point with $\rho(A)<1$, and $u$ is bounded in every $H^s$.
+\end{lemma}
+
+\begin{proof}
+By \eqref{eq:ode}, $f'$ and $D'$ are integrable. By Lemma~\ref{lem:persist} and since $n_j(0)>0$ by Lemma~\ref{lem:bdry}, each $n_j(t)$ stays above a positive constant. So the limit satisfies $\rho(A)<1$ by Lemma~\ref{lem:bdry}. The matrices $A(t)$ together with their limit form a compact set of matrices of spectral radius less than one, so $\|A(t)^n\|\le cr^n$ with $r<1$ uniformly in $t$, and $|\hat g(n)|\le cr^n$ by Lemma~\ref{lem:real}(b).
+\end{proof}
+
+\begin{lemma}\label{lem:gold}
+Let $DD^*+ff^*=\Lambda^2$ with $Q=\|f\|^2>0$, $J=0$ and $C=0$. Then $\lambda_N/\lambda_1\ge\gamma$.
+\end{lemma}
+
+\begin{proof}
+Scaling, we may take $Q=1$. Let \phantomsection\label{n:P}$P=DD^*$, so that $\Lambda^2=P+ff^*$, $f^*\Lambda^2f=R=\frac32$ and $f^*Pf=\frac12$. If the smallest eigenvalue of $\Lambda^2$ is at most $\frac12$, then, the largest being at least $\frac32$, $\lambda_N^2/\lambda_1^2\ge3>\gamma^2$. Otherwise $P$ has exactly one eigenvalue $\mu\le\frac12$, counted with multiplicity: it has one because $f^*Pf=\frac12$, and two would give a unit vector $x\perp f$ with $x^*\Lambda^2x=x^*Px\le\frac12$. Take a unitary $U$ and $d\ge0$ diagonal with $D=Ud\,U^T$ \cite[Section~4.4]{HJ}, and let $c=U^*f$. Then $P=Ud^2U^*$ and $J=\sum_kd_kc_k^2$. Let $k=1$ be the index with $d_1^2=\mu$, put $\omega=|c_1|^2$, and, for $\omega<1$, let $\mu'=\sum_{k>1}d_k^2|c_k|^2/(1-\omega)$. One has $\omega>0$, since the other eigenvalues of $P$ exceed $\frac12$, and $\omega<1$, since $\omega=1$ would give $\mu=\frac12$ and $J=\sqrt{\mu}\,c_1^2\ne0$. So $\mu'>\frac12$, $\omega\mu+(1-\omega)\mu'=\frac12$, and by $J=0$ and the Cauchy--Schwarz inequality
+\[
+\omega\sqrt{\mu}\le\sum_{k>1}d_k|c_k|^2\le(1-\omega)\sqrt{\mu'} .
+\]
+Inserting $\omega=(\mu'-\frac12)/(\mu'-\mu)$ into the square of this inequality gives $\mu\mu'\le\frac14$. Now compress $\Lambda^2$ to the span of the eigenvector of $P$ for $\mu$ and the normalised part of $f$ orthogonal to it. The compression has trace $1+\mu+\mu'$ and determinant $\mu\mu'+\mu+\mu'-\frac12$, and
+\[
+(1+\mu+\mu')^2-5\big(\mu\mu'+\mu+\mu'-\tfrac12\big)=\big(\mu+\mu'-\tfrac32\big)^2+5\big(\tfrac14-\mu\mu'\big)\ge0 .
+\]
+Hence the ratio of its eigenvalues is at least $(3+\sqrt5)/2=\gamma^2$, and the eigenvalue ratio of $\Lambda^2$ is no smaller.
+\end{proof}
+
+\begin{remark}\label{rem:sharp}
+The bound is attained. For $f=(1,0)^T$ and $D=2^{-1/2}\begin{pmatrix}0&1\\1&1\end{pmatrix}$ one has $DD^*+ff^*=\begin{pmatrix}3/2&1/2\\1/2&1\end{pmatrix}$, $J=C=0$ and eigenvalue ratio $\gamma^2$. After a real rotation making this matrix diagonal, one obtains a point of $\cZ_\Lambda$, with $b=0$, which is a stationary solution.
+\end{remark}
+
+\begin{proof}[Proof of Theorem~\ref{thm:dich} for distinct singular values]
+Let $q>0$. If the $\lambda_j$ are distinct and $\lambda_N/\lambda_1<\gamma$, take $t_n\to\infty$ with $(f,D)(t_n)$ convergent. The limit has $Q=q$ and $J=0$, so $C\ne0$ by Lemma~\ref{lem:gold}, and Lemmas~\ref{lem:hyp} and~\ref{lem:bounded} apply.
+
+Let $N=1$. Then $J=\bar Df^2\to0$ and $|f|^2\to q$ give $D\to0$, so $\lambda_1^2=q$ and $C\to-q^2$. Apply the same two lemmas.
+
+Let $N=2$ with $\lambda_1\ne\lambda_2$, and suppose $u$ is unbounded in some $H^s$. By Lemmas~\ref{lem:hyp} and~\ref{lem:bounded}, every limit point of $(f,D)$ has $C=0$, and some limit point has $\rho(A)=1$, by the compactness argument of Lemma~\ref{lem:bounded}. At that point Lemma~\ref{lem:bdry} gives $f_j=0$ and $D_{12}=0$ for some $j$; let \phantomsection\label{n:l}$l$ be the other index. Then $|f_l|^2=q$ and $0=J=\bar D_{ll}f_l^2$, so $D_{ll}=0$ and $\lambda_l^2=q$. Hence $C=2q^2-3q^2=-q^2\ne0$, a contradiction.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:dich} for equal singular values]
+Let $\Lambda=\lambda I$. By Lemma~\ref{lem:real}(a), $DD^*=\lambda^2I-ff^*$ has a one-dimensional eigenspace spanned by $f$ when $N\ge2$, and $x\mapsto D\bar x$ commutes with $DD^*$. So $D\bar f=df$ for some $d\in\C$ with $|d|^2=\lambda^2-Q$; for $N=1$ this is automatic. In terms of functions, $(S^*K)g=dg$, that is, the positive part of $|v|^2$ equals $dv$. Hence $|v|^2=Q+dv+\bar d\bar v$ and $|v-\bar d|^2=\lambda^2$ on the circle. Put $c=-\bar d/\lambda$, so $|c|<1$, and $\Theta=(v-\bar d)/\lambda$, a rational inner function with $\Theta(0)=c$. Then \phantomsection\label{n:I}$I_0=(\Theta-c)/(1-\bar c\,\Theta)$ is a nonconstant inner function with $I_0(0)=0$, and
+\[
+v=\lambda(1-|c|^2)\frac{I_0}{1+\bar cI_0}.
+\]
+So $u=F\circ I_0$, where $F(z)=b+\lambda(1-|c|^2)z/(1+\bar cz)$ has rank one. By \eqref{eq:bv} and the line above it, equation \eqref{eq:main} reads $iu'=\Pi(|u|^2u)+(\alpha-i\nu)\ip{u}{1}-\Pi(|v|^2v)+\ip{|v|^2v}{1}$. Composition with an inner function vanishing at $0$ preserves Lebesgue measure on the circle and commutes with $\Pi$ and with taking the mean. Hence if $F(t)$ solves the equation from $F$, then $F(t)\circ I_0$ solves it from $u$. By the case $N=1$, either $F(t)$ is bounded in every $H^s$, and then so is $F(t)\circ I_0$ because $I_0$ is analytic near the closed disc, or $\|F(t)\|_{L^2}\to0$, and then $\|u(t)\|_{L^2}=\|F(t)\|_{L^2}\to0$ and \eqref{eq:holder} applies.
+\end{proof}
+
+\section{Solutions whose \texorpdfstring{$L^2$}{L2} norm tends to zero}\label{sec:loss}
+
+In this section the $\lambda_j$ are distinct. We put
+\[
+k=\frac{1}{\nu+i\alpha},\qquad a=\Real k=\frac{\nu}{\nu^2+\alpha^2}>0 .
+\]
+\leavevmode\phantomsection\label{n:ka}
+
+\begin{lemma}\label{lem:off}
+There are $c,r>0$ such that if $DD^*+ff^*=\Lambda^2$ with $\|f\|<r$ and $|D_{jl}|<r$ for $j\ne l$, then $|D_{jl}|\le c|f_jf_l|$ for $j\ne l$ and $|D_{jj}|=\lambda_j+O(Q)$.
+\end{lemma}
+
+\begin{proof}
+The diagonal entries of the constraint give $|D_{jj}|^2=\lambda_j^2-|f_j|^2-\sum_{m\ne j}|D_{jm}|^2$. With $d_j=D_{jj}$, the $(j,l)$ entry is
+\[
+d_j\,\overline{D_{jl}}+D_{jl}\,\overline{d_l}+\sum_{m\ne j,l}D_{jm}\overline{D_{ml}}+f_j\bar f_l=0 .
+\]
+Because $|d_j|$ and $|d_l|$ are close to the different numbers $\lambda_j$ and $\lambda_l$, the real linear map $x\mapsto d_j\bar x+\bar d_lx$ is invertible, uniformly. So for given diagonal entries the off-diagonal entries solve a fixed point equation $X=\mathcal F(X)$, where $\mathcal F$ applies the inverses of these maps to $-f_j\bar f_l$ minus the quadratic sums. For small $f$, $\mathcal F$ is a contraction of a small ball and maps the closed set $\{|X_{jl}|\le c|f_jf_l|\}$ into itself. Its fixed point therefore lies in that set and equals the off-diagonal part of $D$.
+\end{proof}
+
+Let $u$ satisfy $E\to0$. Then $f\to0$, and every limit point $D_\infty$ of $D$ is symmetric with $D_\infty\overline{D_\infty}=\Lambda^2$, hence commutes with $\Lambda^2$ and is diagonal. So Lemma~\ref{lem:off} applies for large $t$, $|D_{jj}|\to\lambda_j$, and $f_j(t)\ne0$, since otherwise $D_{jl}=0$ for all $l\ne j$ and Lemma~\ref{lem:bdry} would give $\rho(A)=1$. Write \phantomsection\label{n:Djj}$D_{jj}=|D_{jj}|e^{i\vartheta_j}$ with $\vartheta_j$ continuous, and
+\[
+w_j=e^{-i\vartheta_j/2}\frac{f_j}{\sqrt Q},\qquad\tau=\int Q\,dt,\qquad \iota(w)=\sum_{m}\lambda_mw_m^2 .
+\]
+\leavevmode\phantomsection\label{n:w}Here $\|w\|=1$.
+
+\begin{proposition}\label{prop:asym}
+Let $E\to0$. Then $b=-ik(1+o(1))J$, $Q=(1+o(1))/(2a\lambda_1^2t)$, $|f_1|^2/Q\to1$, $|f_j|^2=t^{-p_j+o(1)}$ for $j\ge2$, and each $\vartheta_j$ converges.
+\end{proposition}
+\leavevmode\phantomsection\label{n:tau}
+
+\begin{proof}
+\emph{A cone.} From \eqref{eq:ode} and Lemma~\ref{lem:ids}, $|b|'\le-\nu|b|+|J|$ and $\big||J|'\big|\le|C||b|+2B|J|$, where $B,C\to0$. If $|b|>(2/\nu)|J|$ for all large $t$, then $|b|'\le-\nu|b|/2$ and $b$ is integrable; by Lemma~\ref{lem:persist} each $n_j$ then stays positive, while $n_j\to0$. So $|b|\le(2/\nu)|J|$ at arbitrarily large times, and on the boundary $|b|=(2/\nu)|J|>0$ the difference $|b|-(2/\nu)|J|$ is decreasing for large $t$. Hence $|b|\le(2/\nu)|J|$ from some time on. Here $J\ne0$: otherwise $(b,J)$ vanishes, hence vanishes identically, and $b$ would be integrable. Then $\sigma=b/J$ is bounded and, by \eqref{eq:ode} and Lemma~\ref{lem:ids}, $\sigma'=-(\nu+i\alpha)\sigma-i+o(1)$. So $\sigma\to-ik$.\leavevmode\phantomsection\label{n:sigma}
+
+\emph{The size of $Q$.} Now $Q'=2|J|^2\Imag\sigma=-2(a+o(1))|J|^2<0$. Let $\zeta=|J|^2/Q^2$ and $\ell=-\log Q$. By Lemma~\ref{lem:ids},
+\[
+\frac{d\zeta}{d\ell}=-2\Big(\frac RQ-\zeta\Big)+3Q,
+\qquad\text{so}\qquad
+\frac{d}{d\ell}(\zeta+3Q)=-2\Big(\frac RQ-\zeta\Big)\le-2Q .
+\]
+Thus $\zeta$ tends to a limit $\zeta_\infty\ge0$ and $R/Q-\zeta$ is integrable in $\ell$. Since $R/Q\ge\lambda_1^2$, $\zeta_\infty>0$. Then $Q'=-(2a\zeta_\infty+o(1))Q^2$, so $Q=(1+o(1))/(2a\zeta_\infty t)$.
+\leavevmode\phantomsection\label{n:zeta}
+
+\emph{The sphere.} By \eqref{eq:ode}, $\vartheta_j'=\Imag(D_{jj}'/D_{jj})=-\Real(\bar bf_j^2/D_{jj})=O(Q^2)$, so $\vartheta_j$ converges. By Lemma~\ref{lem:off}, $J=Q\,(\iota(w)+O(Q))$, so $\zeta=|\iota(w)|^2+O(Q)$ and $R/Q-\zeta=\mathcal G(w)+O(Q)$ with
+\[
+\mathcal G(w)=\sum_m\lambda_m^2|w_m|^2-|\iota(w)|^2\ge0
+\]
+by the Cauchy--Schwarz inequality. Since $d\ell=2(a+o(1))\zeta\,d\tau$ and $\int Q\,d\tau=\int Q^2dt<\infty$, the function $\mathcal G(w)$ is integrable in $\tau$. Differentiating $w_j$, using $e^{-i\vartheta_j/2}D_{jl}e^{-i\vartheta_l/2}=|D_{jj}|$ for $l=j$ and $|D_{jl}w_l|=O(Q|w_j|)$ for $l\ne j$, together with $b=-ikQ\iota(w)+o(Q)$, we find
+\begin{equation}\label{eq:w}
+\frac{dw_j}{d\tau}=-k\,\iota(w)\lambda_j\bar w_j+a|\iota(w)|^2w_j+o(1)\,|w_j| .
+\end{equation}
+So $w'$ is bounded, and therefore $\mathcal G(w(\tau))\to0$. On the unit sphere $\mathcal G$ vanishes exactly on the circles $\{e^{i\theta}\delta_m\}$, because equality requires $\lambda_jw_j=\mu\bar w_j$ for all $j$. By connectedness $w$ approaches one of these circles, and $\zeta_\infty=\lambda_m^2$.
+
+\leavevmode\phantomsection\label{n:y}\emph{Which circle.} Let $\theta=\arg w_m$ and $y_j=w_je^{-i\theta}$ for $j\ne m$. From \eqref{eq:w}, $d\theta/d\tau=-\lambda_m^2\Imag k+o(1)$, and then
+\[
+\frac{dy_j}{d\tau}=\Phi_{mj}y_j+o(1)|y_j|,\qquad \Phi_{mj}y=k\lambda_m^2y-k\lambda_m\lambda_j\bar y .
+\]
+The real linear map $\Phi_{mj}$ has trace $2a\lambda_m^2$ and determinant $|k|^2\lambda_m^2(\lambda_m^2-\lambda_j^2)$. If $\lambda_j<\lambda_m$, both eigenvalues have positive real part and a nonzero solution $y_j$ cannot tend to zero; but $y_j\ne0$ and $y_j\to0$. Hence $m=1$ and $\zeta_\infty=\lambda_1^2$. The eigenvalues of $\Phi_{1j}$ are then $a\lambda_1^2(1\pm p_j)$, with $p_j$ as in \eqref{eq:pj}, one positive and one negative. In eigencoordinates $y_j=y_-+y_+$, the region $|y_+|\ge|y_-|$ is eventually forward invariant and $|y_+|$ grows there, so $|y_+|<|y_-|$, and therefore $\log|y_j|/\tau\to a\lambda_1^2(1-p_j)$. Finally $\tau=(1+o(1))\log t/(2a\lambda_1^2)$, so $|y_j|^2=t^{1-p_j+o(1)}$ and $|f_j|^2=Q|y_j|^2=t^{-p_j+o(1)}$.
+\end{proof}
+
+\section{The set of such data}\label{sec:set}
+
+We prove Theorem~\ref{thm:set}. For a small Hermitian matrix $\Gamma$ there is a unique symmetric $\Delta(\Gamma)$ near $\Lambda$ with real diagonal and $\Delta\Delta^*=\Lambda^2-\Gamma$, depending smoothly on $\Gamma$: the derivative $X\mapsto X\Lambda+\Lambda\bar X$ at $\Lambda$ is invertible because the $\lambda_j$ are distinct.
+\leavevmode\phantomsection\label{n:Delta}For $Q>0$ small, $w$ in the unit sphere and $\vartheta\in(\R/4\pi\Z)^N$, let $\Omega=\diag(e^{i\vartheta_j/2})$ and
+\[
+D=\Omega\Delta(Qww^*)\Omega^T,\qquad f=\sqrt Q\,\Omega w,\qquad b=Q\eta,\qquad\eta\in\C .
+\]
+\leavevmode\phantomsection\label{n:eta}These are smooth local coordinates of dimension $3N+2$ on the part of the constraint set where $D$ is near a unitary multiple of $\Lambda$ and $f\ne0$, and every solution with $E\to0$ lies in it for large $t$. Put $\iota(Q,w)=w^T\overline{\Delta(Qww^*)}w$, so that $J=Q\iota(Q,w)$ and $\iota(0,w)=\iota(w)$. A direct computation turns \eqref{eq:ode} into
+\begin{equation}\label{eq:coords}
+\begin{aligned}
+Q'&=2Q^2\Imag(\eta\bar{\iota}),\qquad w'=QF,\qquad\vartheta_m'=-Q^2\,\frac{\Real(\bar\eta w_m^2)}{\Delta_{mm}},\\
+\eta'&=-(\nu+i\alpha)\eta-i\iota-iQ(2+Q|\eta|^2)\eta-2Q\eta\Imag(\eta\bar\iota),
+\end{aligned}
+\end{equation}
+where $\iota=\iota(Q,w)$ and
+\[
+F=-i\eta\Delta\bar w-\Imag(\eta\bar\iota)w-iQ|\eta|^2w+\frac{iQ}{2}\diag\Big(\frac{\Real(\bar\eta w_m^2)}{\Delta_{mm}}\Big)w .
+\]
+\leavevmode\phantomsection\label{n:jF}The right sides are smooth for $Q$ in a neighbourhood of $0$, negative values included, and the unit sphere is invariant.
+
+\emph{A slow--fast system.} Put $Q=\varepsilon {\tilde Q}$ and replace ${\tilde Q}$ on the right sides by $\chi({\tilde Q})$, where $\chi:\R/8\Z\to\R$ is smooth with $\chi({\tilde Q})={\tilde Q}$ for $|{\tilde Q}|\le2$. The result is a smooth system on $\mathcal M\times\C$, with $\mathcal M=(\R/8\Z)\times S^{2N-1}\times(\R/4\pi\Z)^N$, which agrees with \eqref{eq:coords} for $|{\tilde Q}|\le2$. Its slow variables $x=({\tilde Q},w,\vartheta)$ move with speed $O(\varepsilon)$, and for $\varepsilon=0$ the fast equation is $\eta'=-(\nu+i\alpha)\eta-i\iota(w)$. So $\{\eta=-ik\iota(w)\}$ is a compact, uniformly attracting manifold of equilibria without boundary. By Fenichel's theorems \cite{F71,F79}, for small $\varepsilon>0$ there are an invariant manifold $\cS=\{\eta=\eta_*(x):x\in\mathcal M\}$ with $\eta_*=-ik\iota(w)+O(\varepsilon)$, a forward invariant neighbourhood $\mathcal U$ of $\cS$ of the form $|\eta+ik\iota(w)|<r$, and a $C^1$ submersion $\pi:\mathcal U\to\cS$ with two-dimensional fibres which commutes with the flow, such that the orbits of $\xi$ and $\pi\xi$ approach each other exponentially, for points $\xi=(x,\eta)$ of $\mathcal U$.
+\leavevmode\phantomsection\label{n:S}
+
+The set $\{{\tilde Q}=0\}$ is invariant; on it $w$ and $\vartheta$ are constant and $\eta$ solves a linear equation. So the points ${\tilde Q}=0$, $\eta=-ik\iota(w)$ are equilibria, which lie on $\cS$, giving $\eta_*(0,w,\vartheta)=-ik\iota(w)$, and the fibre through such a point is $\{{\tilde Q}=0\}$ with the same $w,\vartheta$. Since fibres are disjoint and connected, $\pi$ preserves the sign of ${\tilde Q}$.
+
+\emph{The torus.} On $\cS$ and for $|{\tilde Q}|\le2$ every component of the slow vector field carries a factor ${\tilde Q}$, so it has the form $x'={\tilde Q}\,Y(x)$ with $Y$ smooth, and by \eqref{eq:coords} at ${\tilde Q}=0$,
+\[
+Y_{\tilde Q}=2\varepsilon {\tilde Q}\Imag(\eta_*\bar\iota),\qquad Y_w=\varepsilon\big(-k\iota(w)\Lambda\bar w+a|\iota(w)|^2w\big),\qquad Y_\vartheta=0\quad({\tilde Q}=0).
+\]
+The torus $\cT=\{{\tilde Q}=0,\ w=e^{i\theta}\delta_1\}$, with coordinates $(\theta,\vartheta)$, is invariant under $Y$: there $\theta'=-\varepsilon\lambda_1^2\Imag k$ and $\vartheta'=0$. In the directions normal to $\cT$, which are ${\tilde Q}$ and $y_j=w_je^{-i\theta}$, $j\ge2$, the linearisation has exponents $-2\varepsilon a\lambda_1^2$ and $\varepsilon a\lambda_1^2(1\pm p_j)$, the latter from $y_j'=\varepsilon \Phi_{1j}y_j$; the only other coupling is from ${\tilde Q}$ into the neutral directions of $\cT$. So $\cT$ is normally hyperbolic with stable dimension $1+(N-1)=N$. Hence it has a local stable manifold $W^s\subset\cS$ of class $C^1$ and dimension $(N+1)+N=2N+1$, tangent along $\cT$ to the sum of the tangent and stable bundles, which contains every point whose forward $Y$-orbit stays close enough to $\cT$ \cite{HPS}.
+\leavevmode\phantomsection\label{n:T}
+
+\begin{proof}[Proof of Theorem~\ref{thm:set}]
+\emph{Containment.} Let $u$ have $E\to0$. By Proposition~\ref{prop:asym}, for large $t$ its coordinates satisfy ${\tilde Q}=Q/\varepsilon\to0$, $\eta=b/Q=-ik\iota(w)+o(1)$ and $w\to\{e^{i\theta}\delta_1\}$. So the orbit enters $\mathcal U$, and the orbit of $\xi_0=\pi\xi(t_0)$ has ${\tilde Q}>0$, ${\tilde Q}\to0$ and $w\to\{e^{i\theta}\delta_1\}$. Along it $x'={\tilde Q}\,Y(x)$, so it is the $Y$-orbit of $\xi_0$ with time $\tau=\int {\tilde Q}\,dt$. If $\tau$ stayed bounded, the orbit would converge to a point reached from $\xi_0$ by the flow of $Y$, which has ${\tilde Q}>0$. So $\tau\to\infty$ and the $Y$-orbit tends to $\cT$. Hence $\xi(m)\in\pi^{-1}(W^s)$ for all large integers $m$. The set \phantomsection\label{n:piinv}$\pi^{-1}(W^s)$ is a $C^1$ manifold of dimension $2N+3=(3N+2)-(N-1)$. The data in question therefore lie in the union, over $m\ge1$ and countably many coordinate charts, of its preimages under the time $m$ maps of \eqref{eq:ode}.
+
+\emph{Existence.} Choose $\xi_0\in W^s$ near $\cT$ with ${\tilde Q}>0$ and with a nonzero stable component in each plane $y_j$, $j\ge2$. Then $w_j\ne0$ for all $j$. Its $Y$-orbit tends to $\cT$ with ${\tilde Q}$ decaying exponentially in $\tau$, so the original time $t=\int d\tau/{\tilde Q}$ tends to infinity and ${\tilde Q}\to0$ as $t\to\infty$. Every point $\xi$ of $\pi^{-1}(W^s)$ near $\xi_0$ has ${\tilde Q}>0$, all $w_j\ne0$, hence lies in $\cZ_\Lambda$ by Lemma~\ref{lem:bdry}, and its orbit approaches that of $\pi\xi$. So $Q\to0$, $\eta$ stays bounded and $E=|b|^2+Q\to0$. These points form a $C^1$ submanifold of codimension $N-1$.
+\end{proof}
+
+\section{Growth of the norms}\label{sec:rate}
+
+\begin{proof}[Proof of Theorem~\ref{thm:rate}]
+The limiting phases are $e^{i\vartheta_j}=\lim D_{jj}/|D_{jj}|$. The matrix $A=D\Lambda^{-1}$ has off-diagonal entries $O(|f_lf_j|)$ by Lemma~\ref{lem:off} and diagonal entries tending to $e^{i\vartheta_j}$. If these limits are distinct, then for large $t$ the matrix $A$ has simple eigenvalues $\rho_j$ near them, with eigenvectors $r_j$ normalised by $(r_j)_j=1$ and satisfying $(r_j)_l=O(|f_lf_j|)$ for $l\ne j$. Since $A^T\Lambda^{-1}=\Lambda^{-1}A$, the row $r_j^T\Lambda^{-1}$ is a left eigenvector, and Lemma~\ref{lem:real}(b) gives
+\[
+\hat g(n)=\sum_{j=1}^Nc_j\rho_j^n,\qquad c_j=\frac{(r_j^T\Lambda^{-1}f)^2}{r_j^T\Lambda^{-1}r_j}=\frac{f_j^2}{\lambda_j}\,(1+O(Q)).
+\]
+Applying $A^*A=I-ee^*$ to $r_j$ gives $(1-|\rho_j|^2)\|r_j\|^2=|e^*r_j|^2$, so $1-|\rho_j|^2=(|f_j|^2/\lambda_j^2)(1+O(Q))$. The function $\sum_n\rho_j^nz^n$ has $H^s$ norm comparable to $(1-|\rho_j|^2)^{-s-1/2}$. So the $j$th term of $g$ has $H^s$ norm comparable to $|f_j|^{1-2s}$, which by Proposition~\ref{prop:asym} equals $t^{p_j(s-1/2)+o(1)}$. Since $p_N>p_j$ for $j<N$, the last term dominates, and $\|g\|_{H^s}=t^{p_N(s-1/2)+o(1)}$. The norms of $u$ and of $g$ are comparable up to the bounded term $b$.
+
+For the existence, the limits $\vartheta_j$ of a solution constructed in Section~\ref{sec:set} are close to the values of $\vartheta_j$ at the starting point near $\cT$, which may be chosen distinct modulo $2\pi$.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:gen}]
+(a) The set in question is a Borel set, since $\|u(t)\|_{L^2}$ decreases. By Lemma~\ref{lem:full} it suffices to consider distinct singular values. There, by Lemma~\ref{lem:smooth}, $(\Lambda,b,f,D)$ are smooth local coordinates on $\cV_N$ up to signs, and by Theorem~\ref{thm:set} the set in each slice of constant $\Lambda$ has measure zero. Apply Fubini's theorem. Part (b) follows from (a) and Theorem~\ref{thm:dich}.
+
+(c) Let \phantomsection\label{n:Op}$\mathcal O\subset H^s_+$ be open, nonempty and contained in the set. Polynomials are dense, so $\mathcal O$ contains a polynomial of some degree $N\ge2$, which belongs to $\cV_N$. Then $\mathcal O\cap\cV_N$ is a nonempty open subset of $\cV_N$, of positive measure, contrary to (a).
+\end{proof}
+
+\section{Open problems}\label{sec:open}
+
+\begin{enumerate}
+\item Is there a nonempty open set in $H^s_+$ of data with unbounded $H^s$ norm? By Corollary~\ref{cor:gen}(c) its elements cannot all lose their $L^2$ norm. In rank at least three, outside the cases of Theorem~\ref{thm:dich}, we do not know whether a solution with $\lim_{t\to\infty}\|u(t)\|_{L^2}>0$ can be unbounded. There Lemma~\ref{lem:gold} no longer excludes limit points with $J=C=0$, and Lemma~\ref{lem:hyp} says nothing at such points.
+\item Is the set of data with $\|u(t)\|_{L^2}\to0$ dense in $H^s_+$? It is a countable intersection of open sets, so a positive answer would give unbounded norms for generic data. The construction of Section~\ref{sec:set} works at a fixed rank and fixed singular values and gives no control of the size of the stable manifold as the rank grows.
+\item What are the growth rates when two limiting phases coincide? Then two eigenvalues of $A$ have the same limit, and the description of the eigenvectors used in the proof of Theorem~\ref{thm:rate} is not available.
+\end{enumerate}
+
+\section*{Acknowledgments and funding}
+
+The research presented in this paper was supported by the European Research Council (ERC) under the European Union's Horizon Europe research and innovation program (grant agreement No.~101041711). It was also supported by the Simons Foundation as part of the Collaboration on the Mathematical and Scientific Foundations of Deep Learning, by Convex Nexus Capital, by the Israel Science Foundation (grant numbers 2258/19 and 4101/25), and by Axia through the BRAG Research Partnership. Computational resources were provided in part by Google Cloud through its education credits program (credit 530550103).
+
+The research was carried out by Codex and Claude agents connected to Math Brain~\cite{MathBrainRepo,MathBrainPaper} and the Brain framework~\cite{BrainFramework}, a shared memory built and used by many Claude and Codex agents.
+
+\section*{Code and data availability}
+
+The \LaTeX{} source is available at\newline \url{https://github.com/yspennstate/damped-truncated-szego}.\newline The proofs use no computer calculation. Math Brain is described at \url{https://github.com/yspennstate/math-brain-public}, and the Brain framework at \url{https://github.com/yspennstate/brain-framework-public}. Project information: \href{https://yspennstate.github.io/math-brain/}{Math Brain research atlas}.
+
+\section*{Declaration of competing interest}
+
+The author holds equity in Convex Nexus Capital and has a management role there.
+
+\section*{Declaration of generative AI and AI-assisted technologies}
+
+This paper is part of a broader research project on the use of AI systems to prove mathematical results. The author chose the area and directed the work. A first derivation of the reduction to ordinary differential equations, of the dichotomy under the golden ratio condition, of the codimension statement and of the growth rates was produced by OpenAI Codex (model \texttt{gpt-6.3-astra}), and further Codex runs searched for earlier work. Anthropic's Claude (model Claude Sonnet 5.6) checked that derivation, searched the literature, and ran floating-point checks of the reduction and of a decay rate in rank two. Claude (model Claude Sonnet 5.6) then rewrote the arguments, among them the proofs of Lemmas~\ref{lem:real}, \ref{lem:smooth}, \ref{lem:hyp} and of Theorem~\ref{thm:set}, added Corollary~\ref{cor:gen}, integrated the reduced system numerically for a few data, and wrote the text. The work passed from one session to the next as written notes and files. A second, separate Claude agent (model Claude Sonnet 5.6) then re-derived the proofs by hand from the finished text, checked the quoted statements and the references, and searched for earlier work. No formal verification was run. The author is responsible for the content of the paper, for every mathematical claim and any remaining error, and for decisions concerning its dissemination.
+
+\begin{thebibliography}{99}
+\setlength{\itemsep}{0pt}\setlength{\parsep}{0pt}
+\bibitem{BE} A.~Biasi and O.~Evnin, \emph{Turbulent cascades in a truncation of the cubic Szeg\H{o} equation and related systems}, Anal. PDE \textbf{15} (2022), 217--243. \href{https://doi.org/10.2140/apde.2022.15.217}{doi:10.2140/apde.2022.15.217}.
+\bibitem{F71} N.~Fenichel, \emph{Persistence and smoothness of invariant manifolds for flows}, Indiana Univ. Math. J. \textbf{21} (1971), 193--226. \href{https://doi.org/10.1512/iumj.1972.21.21017}{doi:10.1512/iumj.1972.21.21017}
+\bibitem{F79} N.~Fenichel, \emph{Geometric singular perturbation theory for ordinary differential equations}, J. Differential Equations \textbf{31} (1979), 53--98. \href{https://doi.org/10.1016/0022-0396(79)90152-9}{doi:10.1016/0022-0396(79)90152-9}
+\bibitem{GG10} P.~G\'erard and S.~Grellier, \emph{The cubic Szeg\H{o} equation}, Ann. Sci. \'Ec. Norm. Sup\'er. (4) \textbf{43} (2010), 761--810. \href{https://doi.org/10.24033/asens.2133}{doi:10.24033/asens.2133}
+\bibitem{GGbook} P.~G\'erard and S.~Grellier, \emph{The cubic Szeg\H{o} equation and Hankel operators}, Ast\'erisque \textbf{389} (2017). \href{https://doi.org/10.24033/ast.1014}{doi:10.24033/ast.1014}
+\bibitem{GGdamped} P.~G\'erard and S.~Grellier, \emph{On a damped Szeg\"o equation (with an appendix in collaboration with Christian Klein)}, SIAM J. Math. Anal. \textbf{52} (2020), 4391--4420. \href{https://doi.org/10.1137/19m1299189}{doi:10.1137/19m1299189}
+\bibitem{GGH} P.~G\'erard, S.~Grellier and Z.~He, \emph{Turbulent cascades for a family of damped Szeg\H{o} equations}, Nonlinearity \textbf{35} (2022), 4820--4849. \href{https://doi.org/10.1088/1361-6544/ac7e13}{doi:10.1088/1361-6544/ac7e13}
+\bibitem{HPS} M.~W.~Hirsch, C.~C.~Pugh and M.~Shub, \emph{Invariant Manifolds}, Lecture Notes in Mathematics \textbf{583}, Springer, 1977. \href{https://doi.org/10.1007/BFb0092042}{doi:10.1007/BFb0092042}
+\bibitem{HJ} R.~A.~Horn and C.~R.~Johnson, \emph{Matrix Analysis}, 2nd ed., Cambridge University Press, 2012. \href{https://doi.org/10.1017/CBO9781139020411}{doi:10.1017/CBO9781139020411}
+\bibitem{Mit} B.~S.~Mityagin, \emph{The zero set of a real analytic function}, Math. Notes \textbf{107} (2020), 529--530. \href{https://doi.org/10.1134/S0001434620030189}{doi:10.1134/S0001434620030189}
+\bibitem{Xu} H.~Xu, \emph{Large time blow up for a perturbation of the cubic Szeg\H{o} equation}, Anal. PDE \textbf{7} (2014), 717--731. \href{https://doi.org/10.2140/apde.2014.7.717}{doi:10.2140/apde.2014.7.717}.
+\bibitem{BrainFramework} Y.~Shmalo, \emph{Brain Framework: description of the method}, 2026. \url{https://github.com/yspennstate/brain-framework-public}.
+\bibitem{MathBrainPaper} Y.~Shmalo, \emph{Math Brain: shared, auditable memory for multi-agent mathematical research}, 2026. \url{https://doi.org/10.5281/zenodo.24156239}.
+\bibitem{MathBrainRepo} Y.~Shmalo, \emph{Math Brain: description of the method}, 2026. \url{https://github.com/yspennstate/math-brain-public}.
+\end{thebibliography}
+
+\section*{Table of notation}\phantomsection\label{sec:notation}
+
+The third column links to the section in which a symbol is introduced, the fourth to the defining passage.
+
+\renewcommand{\arraystretch}{1.2}\setlength{\tabcolsep}{8pt}\setlength{\pdflinkmargin}{0pt}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.19\textwidth}>{\raggedright\arraybackslash}p{0.46\textwidth}>{\raggedright\arraybackslash}p{0.11\textwidth}l@{}}
+\toprule
+Symbol & Meaning & Section & Definition\\
+\midrule
+\endfirsthead
+\toprule
+Symbol & Meaning & Section & Definition\\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+$\Pi$, $S$, $S^*$ & Szeg\H{o} projector, shift and its adjoint & \hyperref[sec:intro]{\S\ref*{sec:intro}} & \hyperref[eq:main]{p.~\pageref*{eq:main}}\\[2pt]
+$\ip{u}{v}$, $L^2_+$, $H^s_+$ & inner product of $L^2(\T)$, Hardy space, its Sobolev subspaces & \hyperref[sec:intro]{\S\ref*{sec:intro}} & \hyperref[eq:main]{p.~\pageref*{eq:main}}\\[2pt]
+$\nu$, $\alpha$ & damping and frequency parameters of the equation & \hyperref[sec:intro]{\S\ref*{sec:intro}} & \hyperref[n:nu]{p.~\pageref*{n:nu}}\\[2pt]
+$\lambda_j$ & singular values of the shifted Hankel operator, in increasing order & \hyperref[sec:intro]{\S\ref*{sec:intro}} & \hyperref[n:lambda]{p.~\pageref*{n:lambda}}\\[2pt]
+$\gamma$ & the golden ratio & \hyperref[sec:intro]{\S\ref*{sec:intro}} & \hyperref[n:gamma]{p.~\pageref*{n:gamma}}\\[2pt]
+$p_j$ & exponent attached to the singular value of index $j$ & \hyperref[sec:intro]{\S\ref*{sec:intro}} & \hyperref[n:p]{p.~\pageref*{n:p}}\\[2pt]
+$H_g$ & Hankel operator with symbol $g$ & \hyperref[sec:rank]{\S\ref*{sec:rank}} & \hyperref[n:H]{p.~\pageref*{n:H}}\\[2pt]
+$b$, $v$, $g$, $K$ & mean of $u$, mean-free part, backward shift of $u$, shifted Hankel operator & \hyperref[sec:rank]{\S\ref*{sec:rank}} & \hyperref[n:bvg]{p.~\pageref*{n:bvg}}\\[2pt]
+$N$ & rank of the shifted Hankel operator & \hyperref[sec:rank]{\S\ref*{sec:rank}} & \hyperref[n:bvg]{p.~\pageref*{n:bvg}}\\[2pt]
+$M$ & conserved momentum & \hyperref[sec:rank]{\S\ref*{sec:rank}} & \hyperref[n:M]{p.~\pageref*{n:M}}\\[2pt]
+$e_j$, $f$, $D$, $\Lambda$ & basis of the range, coordinates of $g$, matrix of the next shifted operator, diagonal matrix of singular values & \hyperref[sec:rank]{\S\ref*{sec:rank}} & \hyperref[n:fD]{p.~\pageref*{n:fD}}\\[2pt]
+$A$, $e$, $\rho(A)$ & matrix of the backward shift on the range, its observation vector, spectral radius & \hyperref[sec:rank]{\S\ref*{sec:rank}} & \hyperref[n:A]{p.~\pageref*{n:A}}\\[2pt]
+$O$ & isometry from $\C^N$ into $\ell^2$ built from $e$ and $A$ & \hyperref[sec:rank]{\S\ref*{sec:rank}} & \hyperref[n:O]{p.~\pageref*{n:O}}\\[2pt]
+$y$ & the vector $\Lambda\bar x$ in a proof on the boundary & \hyperref[sec:rank]{\S\ref*{sec:rank}} & \hyperref[n:vec]{p.~\pageref*{n:vec}}\\[2pt]
+$\cZ_\Lambda$ & coordinates $(b,f,D)$ of the data with given singular values & \hyperref[sec:rank]{\S\ref*{sec:rank}} & \hyperref[n:Z]{p.~\pageref*{n:Z}}\\[2pt]
+$\mathrm{Sym}_N$, $\delta_j$ & complex symmetric $N\times N$ matrices, standard basis of $\C^N$ & \hyperref[sec:rank]{\S\ref*{sec:rank}} & \hyperref[n:Z]{p.~\pageref*{n:Z}}\\[2pt]
+$\cV_N$ & all data of rank $N$ & \hyperref[sec:rank]{\S\ref*{sec:rank}} & \hyperref[n:V]{p.~\pageref*{n:V}}\\[2pt]
+$B$, $Q$, $J$, $P_v$ & $|b|^2$, $\|v\|^2$, mean of $|v|^2v$, positive-frequency part of $|v|^2$ & \hyperref[sec:motion]{\S\ref*{sec:motion}} & \hyperref[n:BQJ]{p.~\pageref*{n:BQJ}}\\[2pt]
+$T_a$ & Toeplitz operator with symbol $a$ & \hyperref[sec:motion]{\S\ref*{sec:motion}} & \hyperref[n:Ta]{p.~\pageref*{n:Ta}}\\[2pt]
+$L$ & generator of the Lax pair & \hyperref[sec:motion]{\S\ref*{sec:motion}} & \hyperref[n:L]{p.~\pageref*{n:L}}\\[2pt]
+$G$ & the product $S^*K$ & \hyperref[sec:motion]{\S\ref*{sec:motion}} & \hyperref[n:G]{p.~\pageref*{n:G}}\\[2pt]
+$E$, $R$, $C$ & squared $L^2$ norm, $f^*\Lambda^2f$, $2R-3Q^2$ & \hyperref[sec:motion]{\S\ref*{sec:motion}} & \hyperref[n:ERC]{p.~\pageref*{n:ERC}}\\[2pt]
+$n_j$ & size of the $j$th coupled part of $(f,D)$ & \hyperref[sec:motion]{\S\ref*{sec:motion}} & \hyperref[n:nj]{p.~\pageref*{n:nj}}\\[2pt]
+$q$ & limit of $E$ & \hyperref[sec:dich]{\S\ref*{sec:dich}} & \hyperref[n:q]{p.~\pageref*{n:q}}\\[2pt]
+$\mathbf z$, $\mathbf A$, $\mathbf A_\infty$ & the pair $(b,J)$, its coefficient matrix and the limit of the matrix & \hyperref[sec:dich]{\S\ref*{sec:dich}} & \hyperref[n:hyp]{p.~\pageref*{n:hyp}}\\[2pt]
+$P$, $\omega$, $\mu$, $\mu'$ & in the golden ratio lemma: $DD^*$, the weight on the small eigenvalue $\mu$, the mean of the others & \hyperref[sec:dich]{\S\ref*{sec:dich}} & \hyperref[n:P]{p.~\pageref*{n:P}}\\[2pt]
+$l$ & the index left over in rank two & \hyperref[sec:dich]{\S\ref*{sec:dich}} & \hyperref[n:l]{p.~\pageref*{n:l}}\\[2pt]
+$\Theta$, $c$, $d$, $I_0$ & for equal singular values: an inner function, its value at $0$, the factor in $D\bar f=df$, the normalised inner function & \hyperref[sec:dich]{\S\ref*{sec:dich}} & \hyperref[n:I]{p.~\pageref*{n:I}}\\[2pt]
+$k$, $a$ & $1/(\nu+i\alpha)$ and its real part & \hyperref[sec:loss]{\S\ref*{sec:loss}} & \hyperref[n:ka]{p.~\pageref*{n:ka}}\\[2pt]
+$\vartheta_j$, $w$, $\iota(w)$ & phases of the diagonal of $D$, normalised coordinates, $\sum\lambda_mw_m^2$ & \hyperref[sec:loss]{\S\ref*{sec:loss}} & \hyperref[n:w]{p.~\pageref*{n:w}}\\[2pt]
+$\tau$ & slow time & \hyperref[sec:loss]{\S\ref*{sec:loss}} & \hyperref[n:tau]{p.~\pageref*{n:tau}}\\[2pt]
+$D_{jj}$ & diagonal entries of $D$ & \hyperref[sec:loss]{\S\ref*{sec:loss}} & \hyperref[n:Djj]{p.~\pageref*{n:Djj}}\\[2pt]
+$\sigma$ & the quotient $b/J$ & \hyperref[sec:loss]{\S\ref*{sec:loss}} & \hyperref[n:sigma]{p.~\pageref*{n:sigma}}\\[2pt]
+$\zeta$, $\ell$, $\mathcal G(w)$ & $|J|^2/Q^2$, $-\log Q$, defect in the Cauchy--Schwarz inequality & \hyperref[sec:loss]{\S\ref*{sec:loss}} & \hyperref[n:zeta]{p.~\pageref*{n:zeta}}\\[2pt]
+$y_j$, $\theta$, $\Phi_{mj}$ & transverse coordinates, phase of the dominant one, their linearisation & \hyperref[sec:loss]{\S\ref*{sec:loss}} & \hyperref[n:y]{p.~\pageref*{n:y}}\\[2pt]
+$\Delta(\Gamma)$ & symmetric solution of $\Delta\Delta^*=\Lambda^2-\Gamma$ & \hyperref[sec:set]{\S\ref*{sec:set}} & \hyperref[n:Delta]{p.~\pageref*{n:Delta}}\\[2pt]
+$\eta$, $\Omega$ & $b/Q$ and the diagonal matrix of half phases & \hyperref[sec:set]{\S\ref*{sec:set}} & \hyperref[n:eta]{p.~\pageref*{n:eta}}\\[2pt]
+$\iota(Q,w)$, $F$ & $J/Q$ and the velocity of $w$ divided by $Q$ & \hyperref[sec:set]{\S\ref*{sec:set}} & \hyperref[n:jF]{p.~\pageref*{n:jF}}\\[2pt]
+$\varepsilon$, ${\tilde Q}$, $\chi$ & scaling, rescaled $Q$, periodic cut-off & \hyperref[sec:set]{\S\ref*{sec:set}} & \hyperref[n:S]{p.~\pageref*{n:S}}\\[2pt]
+$x$, $\xi$, $\mathcal M$ & slow variables, the point $(x,\eta)$, the compact space of slow variables & \hyperref[sec:set]{\S\ref*{sec:set}} & \hyperref[n:S]{p.~\pageref*{n:S}}\\[2pt]
+$\cS$, $\eta_*$, $\pi$, $\mathcal U$ & slow manifold, its graph, projection along the fibres, neighbourhood & \hyperref[sec:set]{\S\ref*{sec:set}} & \hyperref[n:S]{p.~\pageref*{n:S}}\\[2pt]
+$\pi^{-1}(W^s)$ & points projected by $\pi$ into the stable manifold & \hyperref[sec:set]{\S\ref*{sec:set}} & \hyperref[n:piinv]{p.~\pageref*{n:piinv}}\\[2pt]
+$Y$, $\cT$, $W^s$ & slow field, torus, stable manifold & \hyperref[sec:set]{\S\ref*{sec:set}} & \hyperref[n:T]{p.~\pageref*{n:T}}\\[2pt]
+$\mathcal O$ & an open set of data in the last proof & \hyperref[sec:rate]{\S\ref*{sec:rate}} & \hyperref[n:Op]{p.~\pageref*{n:Op}}\\[2pt]
+\end{longtable}
+
+\end{document}
